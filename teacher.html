@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="./styles.css" rel="stylesheet">
+    <title>Teacher Dashboard</title>
+</head>
+<body class="bg-secondary">
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+          <span class="navbar-brand mb-0 h1">QRicculum</span>
+          <button class="btn btn-outline-light">Logout</button>
+        </div>
+      </nav>
+    
+      <div class="container mt-5 card">
+        <h2 class="mb-4">Teacher Dashboard</h2>
+    
+        <div class="card mb-4">
+          <div class="card-header">
+            Schedule Today
+            <span class="float-end text-muted">DD/MM/YYYY</span>
+          </div>
+          <div class="card-body">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Class</th>
+                  <th scope="col">Room No.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="3" class="text-center text-muted">Your schedule is empty.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+    
+        <div class="row">
+          <div class="col-md-7">
+            <div class="card">
+              <div class="card-header">
+                Start a New Session
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label for="class-select" class="form-label">Choose a class to start:</label>
+                  <select class="form-select" id="class-select">
+                    <option selected>Select a subject</option>
+                    <option value="Science">Science</option>
+                    <option value="Social-Science">Social Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English">English</option>
+                    <option value="History">History</option>
+                  </select>
+                </div>
+                
+                <div class="text-center">
+                  <button id="generate-qr-btn" class="btn btn-primary btn-lg">Start Class</button>
+                  
+                  <div id="qrcode-container" class="mt-4 d-flex justify-content-center">
+                    <p class="text-muted">QR code will appear here...</p>
+                  </div>
+                </div>
+    
+              </div>
+            </div>
+          </div>
+    
+          <div class="col-md-5" id="live-attendance-col" style="display: none;">
+            <div class="card">
+              <div class="card-header">
+                Live Attendance
+              </div>
+              <div class="card-body">
+                <table class="table table-striped">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Student Name</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attendance-table-body">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/davidshimjs-qrcodejs@0.0.2/qrcode.min.js"></script>
+    <script src="script.js" type="module"></script>
+</body>
+</html>
